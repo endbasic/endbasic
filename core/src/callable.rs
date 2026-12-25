@@ -131,18 +131,6 @@ impl UpcallError {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_io_error_has_no_source() {
-        let error = CallError::from(io::Error::other("Some I/O error"));
-
-        assert!(std::error::Error::source(&error).is_none());
-    }
-}
-
 /// Syntax specification for a required scalar parameter.
 #[derive(Clone, Debug, PartialEq)]
 pub struct RequiredValueSyntax {
@@ -1085,5 +1073,17 @@ pub trait Callable {
     /// Executes the callable if it is asynchronous.
     async fn async_exec(&self, _scope: Scope<'_>) -> CallResult<()> {
         unimplemented!("Must be implemented for is_async callables")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_io_error_has_no_source() {
+        let error = CallError::from(io::Error::other("Some I/O error"));
+
+        assert!(std::error::Error::source(&error).is_none());
     }
 }
